@@ -36,7 +36,7 @@ function CustomerDashboard() {
     try {
       setError(null)
       setMessage(null)
-      await addToCart({ user_id: currentUser.id, product_id: product.id, quantity: 1 })
+      await addToCart({ product_id: product.id, quantity: 1 })
       setMessage(`${product.name} added to cart.`)
     } catch (err) {
       setError(err.message)
@@ -50,7 +50,15 @@ function CustomerDashboard() {
   return (
     <div className="container customer-dashboard">
       <div className="customer-toolbar">
-        <button type="button" className="secondary-button" onClick={() => navigate('/')}>
+        <button
+          type="button"
+          className="secondary-button"
+          onClick={() => {
+            localStorage.removeItem('accessToken')
+            localStorage.removeItem('loggedInUser')
+            navigate('/')
+          }}
+        >
           Back to Login
         </button>
         <button type="button" className="primary-button" onClick={() => navigate('/cart')}>

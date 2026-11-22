@@ -10,15 +10,16 @@ function LoginPage() {
   const navigate = useNavigate()
 
   const handleLogin = async (payload) => {
+    let response
     if (isAdmin) {
-      await loginAdmin(payload)
-      navigate('/admin')
-      return
+      response = await loginAdmin(payload)
+    } else {
+      response = await loginUser(payload)
     }
 
-    const user = await loginUser(payload)
-    localStorage.setItem('loggedInUser', JSON.stringify(user))
-    navigate('/customer')
+    localStorage.setItem('accessToken', response.access_token)
+    localStorage.setItem('loggedInUser', JSON.stringify(response.user))
+    navigate(isAdmin ? '/admin' : '/customer')
   }
 
   return (

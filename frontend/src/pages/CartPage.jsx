@@ -26,7 +26,7 @@ function CartPage() {
     try {
       setLoading(true)
       setError(null)
-      const cartItems = await fetchCart(currentUser.id)
+      const cartItems = await fetchCart()
       setItems(cartItems)
     } catch (err) {
       setError(err.message || 'Unable to load cart.')

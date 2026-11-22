@@ -44,7 +44,15 @@ function AdminDashboard() {
 
   return (
     <div className="container">
-      <button onClick={() => navigate('/')}>Back to Login</button>
+      <button
+        onClick={() => {
+          localStorage.removeItem('accessToken')
+          localStorage.removeItem('loggedInUser')
+          navigate('/')
+        }}
+      >
+        Back to Login
+      </button>
       <h2>Admin Dashboard</h2>
       <p>Manage products below. Select a row to edit it.</p>
       {message && <p>{message}</p>}

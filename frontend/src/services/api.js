@@ -1,11 +1,19 @@
 const API_URL = ''
 
 async function request(path, options = {}) {
+  const headers = new Headers(options.headers)
+  if (!headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json')
+  }
+
+  const accessToken = localStorage.getItem('accessToken')
+  if (accessToken) {
+    headers.set('Authorization', `Bearer ${accessToken}`)
+  }
+
   const response = await fetch(`${API_URL}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-    },
     ...options,
+    headers,
   })
   const body = await response.json().catch(() => null)
   if (!response.ok) {
@@ -60,8 +68,8 @@ export function addToCart(payload) {
   })
 }
 
-export function fetchCart(userId) {
-  return request(`/cart/${userId}`)
+export function fetchCart() {
+  return request('/cart')
 }
 
 export function updateCartItem(cartItemId, payload) {
